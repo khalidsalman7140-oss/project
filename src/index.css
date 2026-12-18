@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-ink-900 text-mist;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    @apply bg-emerald/30 text-mist;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-ink-800/70 backdrop-blur-xl border border-ink-600/60 rounded-2xl shadow-card;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald text-ink-950 font-semibold
+      px-5 py-2.5 transition-all duration-200 hover:bg-emerald-soft hover:shadow-glow
+      active:scale-95 disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600 bg-ink-800/60
+      text-mist px-4 py-2.5 transition-all duration-200 hover:border-emerald/50 hover:text-emerald-soft
+      active:scale-95 disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .input-dark {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-800 px-4 py-2.5 text-mist placeholder:text-mist-faint
+      focus:border-emerald/60 focus:outline-none focus:ring-2 focus:ring-emerald/20 transition-all;
+  }
+  .section-title {
+    @apply text-lg md:text-xl font-bold text-mist;
+  }
+}
